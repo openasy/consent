@@ -8,6 +8,8 @@
     "members": "Üyeler",
     "signIn": "Giriş",
     "apiTokens": "API anahtarları",
+    "auditLog": "Denetim kaydı",
+    "backups": "Yedekler",
     "account": "Hesap"
   },
   "common": {
@@ -297,7 +299,11 @@
     "signin": "Giriş",
     "signinDetail": "İnsanların giriş yapabildiği kimlik sağlayıcılar, örneğin OpenAsy Identity, Keycloak ya da Microsoft Entra ID, ve hangi gruplarının hangi rolü verdiği.",
     "tokens": "API anahtarları",
-    "tokensDetail": "Soran ve kaydeden ürünler ve betikler için. Her anahtarın bir rolü ve bitiş tarihi vardır; gizli değer bir kez gösterilir."
+    "tokensDetail": "Soran ve kaydeden ürünler ve betikler için. Her anahtarın bir rolü ve bitiş tarihi vardır; gizli değer bir kez gösterilir.",
+    "audit-log": "Denetim kaydı",
+    "audit-logDetail": "Kim ne yaptı ve ne reddedildi.",
+    "backups": "Yedekler",
+    "backupsDetail": "Bu ürünün veritabanı kopyaları ve geri yükleme."
   },
   "search": {
     "person": "Kişi",

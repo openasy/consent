@@ -29,9 +29,36 @@ import {
   type Column,
   type ProductId,
 } from "@openasy/ui";
-import { AccountSettings, AuthGate, MembersSettings, SignInSettings, TokensSettings, useAccountMenu, useAuth, useInstallBrand } from "@openasy/auth/react";
+import {
+  AccountSettings,
+  AuditLog,
+  AuthGate,
+  BackupsSettings,
+  MembersSettings,
+  SignInSettings,
+  TokensSettings,
+  useAccountMenu,
+  useAuth,
+  useInstallBrand,
+} from "@openasy/auth/react";
 import colophon from "virtual:openasy-colophon";
-import { Cookie, FileDown, KeyRound, LayoutDashboard, ListChecks, LogIn, LogOut, Plus, RefreshCw, ShieldCheck, Trash2, UserRound, Users } from "lucide-react";
+import {
+  Cookie,
+  DatabaseBackup,
+  FileDown,
+  KeyRound,
+  LayoutDashboard,
+  ListChecks,
+  LogIn,
+  LogOut,
+  Plus,
+  RefreshCw,
+  ScrollText,
+  ShieldCheck,
+  Trash2,
+  UserRound,
+  Users,
+} from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Activity, Channel, Person, PersonSummary, ProductLink, Purpose, Site, Summary } from "./api.ts";
 import { AnswerBadge, channelName, fmt, purposeName, shortDay, sourceName, time, useApi, useLoad, useText, type Call } from "./common.tsx";
@@ -39,7 +66,7 @@ import { useT, setViewerLocale } from "./i18n.ts";
 import { ChecksPage, IysPage, PurposesPage, SetupPage, SitesPage } from "./pages.tsx";
 import { search } from "./search.ts";
 
-const PAGES = ["people", "purposes", "iys", "sites", "checks", "setup", "account", "members", "signin", "tokens", "about"] as const;
+const PAGES = ["people", "purposes", "iys", "sites", "checks", "setup", "account", "members", "signin", "tokens", "audit-log", "backups", "about"] as const;
 type Route = { page: "overview" | (typeof PAGES)[number] } | { page: "person"; id: string };
 /** The first path segments that are pages of this UI, for followLinks. */
 export const PATHS = ["overview", ...PAGES];
@@ -597,7 +624,7 @@ function PeoplePage({ call, purposes, sites, selected }: { call: Call; purposes:
 // ---------------------------------------------------------------- Shell
 
 /** Account, Members, Sign-in and API tokens: the screens come from @openasy/auth. */
-function SettingsPage({ page }: { page: "account" | "members" | "signin" | "tokens" }) {
+function SettingsPage({ page }: { page: "account" | "members" | "signin" | "tokens" | "audit-log" | "backups" }) {
   const t = useT();
   const { signOut, can } = useAuth();
   if (page !== "account" && !can("admin")) return <EmptyState title={t("settings.adminsOnly")}>{t("settings.askAnAdmin")}</EmptyState>;
@@ -614,7 +641,19 @@ function SettingsPage({ page }: { page: "account" | "members" | "signin" | "toke
           )
         }
       />
-      {page === "account" ? <AccountSettings /> : page === "members" ? <MembersSettings /> : page === "signin" ? <SignInSettings /> : <TokensSettings />}
+      {page === "account" ? (
+        <AccountSettings />
+      ) : page === "members" ? (
+        <MembersSettings />
+      ) : page === "signin" ? (
+        <SignInSettings />
+      ) : page === "tokens" ? (
+        <TokensSettings />
+      ) : page === "audit-log" ? (
+        <AuditLog />
+      ) : (
+        <BackupsSettings />
+      )}
     </>
   );
 }
@@ -673,6 +712,8 @@ function Product() {
           { id: "members", label: msg("nav.members"), icon: Users },
           { id: "signin", label: msg("nav.signIn"), icon: LogIn },
           { id: "tokens", label: msg("nav.apiTokens"), icon: KeyRound },
+          { id: "audit-log", label: msg("nav.auditLog"), icon: ScrollText },
+          { id: "backups", label: msg("nav.backups"), icon: DatabaseBackup },
         ]
       : []),
     { id: "account", label: msg("nav.account"), icon: UserRound },
@@ -716,7 +757,12 @@ function Product() {
         <SitesPage sites={sites} purposes={list} />
       ) : route.page === "checks" ? (
         <ChecksPage call={call} purposes={list} />
-      ) : route.page === "account" || route.page === "members" || route.page === "signin" || route.page === "tokens" ? (
+      ) : route.page === "account" ||
+        route.page === "members" ||
+        route.page === "signin" ||
+        route.page === "tokens" ||
+        route.page === "audit-log" ||
+        route.page === "backups" ? (
         <SettingsPage page={route.page} />
       ) : (
         <SetupPage summary={summary} />
